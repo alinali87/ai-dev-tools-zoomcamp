@@ -1,0 +1,59 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<h2>{% if todo %}Edit TODO{% else %}Create New TODO{% endif %}</h2>
+
+<style>
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="date"],
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+    .form-actions {
+        margin-top: 20px;
+    }
+    .form-actions .btn {
+        margin-right: 10px;
+    }
+</style>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" value="{{ todo.title|default:'' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description">{{ todo.description|default:'' }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="due_date">Due Date</label>
+        <input type="date" id="due_date" name="due_date" value="{% if todo.due_date %}{{ todo.due_date|date:'Y-m-d' }}{% endif %}">
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn">Save</button>
+        <a href="{% url 'todo_list' %}" class="btn" style="background-color: #6c757d;">Cancel</a>
+    </div>
+</form>
+{% endblock %}

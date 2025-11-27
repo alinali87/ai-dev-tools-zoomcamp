@@ -1,0 +1,36 @@
+{% extends 'todos/base.html' %}
+
+{% block content %}
+<h2>Delete TODO</h2>
+
+<style>
+    .warning-box {
+        background-color: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 4px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    .warning-box p {
+        margin-bottom: 10px;
+        color: #856404;
+    }
+    .warning-box strong {
+        color: #333;
+    }
+</style>
+
+<div class="warning-box">
+    <p>Are you sure you want to delete this TODO?</p>
+    <p><strong>{{ todo.title }}</strong></p>
+    {% if todo.description %}
+        <p>{{ todo.description }}</p>
+    {% endif %}
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'todo_list' %}" class="btn" style="background-color: #6c757d;">Cancel</a>
+</form>
+{% endblock %}
