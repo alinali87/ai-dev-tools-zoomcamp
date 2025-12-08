@@ -177,16 +177,66 @@ The application will be available at http://localhost:3000
 
 ## Deployment
 
-The application can be deployed to various platforms:
+### Deploy to Render (Recommended)
 
-### Docker-based Platforms
-- **Render**: Deploy using Docker
+Render provides free tier deployment with Docker support. Follow these steps:
+
+#### Option 1: Deploy from Dashboard (Easiest)
+
+1. **Push your code to GitHub** (if not already done):
+   ```bash
+   git push origin main
+   ```
+
+2. **Sign up/Login to Render**: Go to https://render.com and create an account
+
+3. **Create a New Web Service**:
+   - Click "New +" → "Web Service"
+   - Connect your GitHub repository
+   - Select the `ai-dev-tools-zoomcamp` repository
+   - Set the following:
+     - **Name**: `coding-interview-platform` (or your preferred name)
+     - **Region**: Choose closest to you
+     - **Branch**: `main`
+     - **Root Directory**: `02-coding-interview`
+     - **Runtime**: `Docker`
+     - **Plan**: `Free`
+
+4. **Environment Variables** (Optional - already set in Dockerfile):
+   - `NODE_ENV`: `production`
+   - `PORT`: `3000`
+
+5. **Click "Create Web Service"** - Render will automatically:
+   - Build your Docker image
+   - Deploy the application
+   - Provide a URL like `https://coding-interview-platform.onrender.com`
+
+6. **Wait for deployment** (5-10 minutes for first build)
+
+#### Option 2: Deploy using render.yaml (Infrastructure as Code)
+
+A `render.yaml` file is included in the project. Simply:
+
+1. Push code to GitHub
+2. In Render dashboard, click "New +" → "Blueprint"
+3. Connect your repository
+4. Render will auto-detect `render.yaml` and deploy
+
+#### Important Notes for Render Deployment
+
+- **Free tier sleeps after 15 minutes of inactivity** - first request after sleep takes ~30 seconds
+- **CORS**: Update the Socket.IO CORS origin in `server.js` to your Render URL
+- **WebSocket support**: Render fully supports WebSocket connections
+
+### Other Deployment Options
+
+#### Docker-based Platforms
 - **Railway**: Supports Docker deployments
 - **Fly.io**: Optimized for Docker containers
 - **Google Cloud Run**: Serverless container platform
 - **AWS ECS/Fargate**: Container orchestration
 
-### Platform-as-a-Service (PaaS)
+#### Platform-as-a-Service (PaaS)
 - **Heroku**: Supports Node.js applications
 - **Vercel**: For frontend (requires separate backend deployment)
 - **Netlify**: For frontend (requires separate backend deployment)
