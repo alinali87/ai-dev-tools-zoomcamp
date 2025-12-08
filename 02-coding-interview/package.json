@@ -1,0 +1,29 @@
+{
+  "name": "coding-interview-platform",
+  "version": "1.0.0",
+  "description": "Real-time online coding interview platform",
+  "type": "module",
+  "scripts": {
+    "server": "nodemon server.js",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.28.5",
+    "concurrently": "^9.2.1",
+    "jest": "^30.2.0",
+    "nodemon": "^3.0.1",
+    "socket.io-client": "^4.8.1",
+    "supertest": "^7.1.4"
+  }
+}
